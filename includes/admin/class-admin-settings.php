@@ -819,7 +819,7 @@ class Prime_Cache_Admin_Settings {
 				<p><?php esc_html_e( 'Prime Cache Pro adds advanced optimization for production sites — Critical CSS, unused CSS cleanup, object cache, AVIF, external cache purge, sitemap preload, and database cleanup.', 'prime-cache' ); ?></p>
 				<p><?php esc_html_e( 'New: AI Speed Diagnosis — Pro measures your server and homepage, has an AI explain what is slow in plain language, and applies validated fixes in one click. Ask follow-up questions in chat. Bring your own API key (Anthropic / OpenAI / OpenRouter / Gemini).', 'prime-cache' ); ?></p>
 				<p>
-					<a class="pc-pro-cta" href="<?php echo esc_url( $buy_url ); ?>" target="_blank" rel="noopener noreferrer">
+					<a class="pc-pro-cta" href="<?php echo esc_url( prime_cache_utm_url( $buy_url, 'settings', 'pro-hero' ) ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Get Prime Cache Pro', 'prime-cache' ); ?>
 					</a>
 				</p>
@@ -900,7 +900,7 @@ class Prime_Cache_Admin_Settings {
 			<section class="pc-pro-footer-cta">
 				<h2><?php esc_html_e( 'Ready to go beyond page caching?', 'prime-cache' ); ?></h2>
 				<p>
-					<a class="pc-pro-cta" href="<?php echo esc_url( $buy_url ); ?>" target="_blank" rel="noopener noreferrer">
+					<a class="pc-pro-cta" href="<?php echo esc_url( prime_cache_utm_url( $buy_url, 'settings', 'pro-footer' ) ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Get Prime Cache Pro', 'prime-cache' ); ?>
 					</a>
 				</p>
@@ -909,10 +909,10 @@ class Prime_Cache_Admin_Settings {
 			<section class="pc-pro-section pc-pro-docs">
 				<h2 class="pc-pro-section__h"><?php esc_html_e( 'Documentation', 'prime-cache' ); ?></h2>
 				<ul class="pc-pro-list">
-					<li><a href="https://raplsworks.com/prime-cache-free-manual-en/" target="_blank" rel="noopener noreferrer">Free Manual (English)</a></li>
-					<li><a href="https://raplsworks.com/prime-cache-free-manual-ja/" target="_blank" rel="noopener noreferrer">Free 版マニュアル (日本語)</a></li>
-					<li><a href="https://raplsworks.com/prime-cache-manual-pro-en/" target="_blank" rel="noopener noreferrer">Pro Manual (English)</a></li>
-					<li><a href="https://raplsworks.com/prime-cache-manual-pro-ja/" target="_blank" rel="noopener noreferrer">Pro 版マニュアル (日本語)</a></li>
+					<li><a href="<?php echo esc_url( prime_cache_utm_url( 'https://raplsworks.com/prime-cache-free-manual-en/', 'settings', 'manual' ) ); ?>" target="_blank" rel="noopener noreferrer">Free Manual (English)</a></li>
+					<li><a href="<?php echo esc_url( prime_cache_utm_url( 'https://raplsworks.com/prime-cache-free-manual-ja/', 'settings', 'manual' ) ); ?>" target="_blank" rel="noopener noreferrer">Free 版マニュアル (日本語)</a></li>
+					<li><a href="<?php echo esc_url( prime_cache_utm_url( 'https://raplsworks.com/prime-cache-manual-pro-en/', 'settings', 'manual' ) ); ?>" target="_blank" rel="noopener noreferrer">Pro Manual (English)</a></li>
+					<li><a href="<?php echo esc_url( prime_cache_utm_url( 'https://raplsworks.com/prime-cache-manual-pro-ja/', 'settings', 'manual' ) ); ?>" target="_blank" rel="noopener noreferrer">Pro 版マニュアル (日本語)</a></li>
 				</ul>
 			</section>
 

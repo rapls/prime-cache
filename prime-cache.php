@@ -57,6 +57,29 @@ function prime_cache_is_pro() {
 	return (bool) apply_filters( 'prime_cache_is_pro', false );
 }
 
+/**
+ * Tag a raplsworks.com link so a visit from inside the plugin can be told
+ * apart in the site's analytics. Nothing is sent: the tags are part of the
+ * link the administrator chooses to follow, and name only where it sits.
+ * Only for raplsworks.com -- never WordPress.org, GitHub or anyone else.
+ *
+ * @param string $url     raplsworks.com URL (an existing query string is kept).
+ * @param string $medium  Where the link sits: settings, plugin-row, ...
+ * @param string $content Which of several links in the same place, if any.
+ * @return string Unescaped; pass it through esc_url() on output.
+ */
+function prime_cache_utm_url( $url, $medium, $content = '' ) {
+	$args = array(
+		'utm_source'   => 'plugin',
+		'utm_medium'   => $medium,
+		'utm_campaign' => 'prime-cache',
+	);
+	if ( '' !== $content ) {
+		$args['utm_content'] = $content;
+	}
+	return add_query_arg( $args, $url );
+}
+
 // Core classes (always loaded).
 require_once PRIME_CACHE_PATH . 'includes/class-cache-storage.php';
 require_once PRIME_CACHE_PATH . 'includes/class-config.php';
