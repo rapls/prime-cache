@@ -4,7 +4,7 @@ Contributors: rapls
 Tags: cache, page cache, performance, optimization, core web vitals
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 1.10.67
+Stable tag: 1.10.68
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -246,6 +246,9 @@ No. The free plugin does not send your data or API requests to any third-party s
 
 == Changelog ==
 
+= 1.10.68 =
+* Changed: links from the plugin to raplsworks.com (the manual, and the page about the Pro add-on) carry a tag saying which link was followed. The plugin itself sends nothing because of this, and the pages the links open are the same as before.
+
 = 1.10.67 =
 * Changed: Prime Cache runs on PHP 7.4 and later again. 1.10.66 required PHP 8.2; the code itself works on 7.4, so the requirement is back to where it was. PHP 8.2 or later is still recommended, because 7.4, 8.0 and 8.1 no longer receive security fixes.
 
@@ -436,6 +439,9 @@ No. The free plugin does not send your data or API requests to any third-party s
 * For the changelog of version 1.10.19 and earlier, see the plugin page: https://raplsworks.com/plugins/prime-cache/
 
 == Upgrade Notice ==
+
+= 1.10.68 =
+Links to the manual and the Pro page carry a tag saying which link was followed. Nothing changes in how caching works.
 
 = 1.10.67 =
 Prime Cache runs on PHP 7.4 and later again. Nothing else changes.

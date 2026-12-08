@@ -3,7 +3,7 @@
  * Plugin Name: Prime Cache – Page Cache on Activation & One-Click Speed Optimization
  * Plugin URI:  https://raplsworks.com/plugins/prime-cache/
  * Description: Page caching that works the moment you activate it, plus one-click speed tuning. Runs on shared hosting without editing wp-config.php.
- * Version: 1.10.67
+ * Version: 1.10.68
  * Requires PHP: 7.4
  * Author: rapls
  * Author URI:  https://raplsworks.com/
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRIME_CACHE_VERSION', '1.10.67' );
+define( 'PRIME_CACHE_VERSION', '1.10.68' );
 define( 'PRIME_CACHE_FILE', __FILE__ );
 define( 'PRIME_CACHE_PATH', plugin_dir_path( __FILE__ ) );
 
