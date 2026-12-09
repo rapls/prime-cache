@@ -3,7 +3,7 @@
 Contributors: rapls
 Tags: cache, page cache, performance, optimization, core web vitals
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.10.68
 Requires PHP: 7.4
 License: GPLv2 or later
