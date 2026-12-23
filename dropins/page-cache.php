@@ -756,6 +756,25 @@ ob_start( function ( $buffer ) {
 		}
 	}
 
+	// Skip pages that show a logged-in user a private, draft or scheduled post.
+	// Only reached with the logged-in user cache on: WordPress also adds
+	// private posts to the archives of users who may read them, and a copy
+	// stored from such a view would be served to everyone.
+	if ( function_exists( 'is_user_logged_in' ) && is_user_logged_in() ) {
+		$prime_cache_pc_shown = array( get_queried_object() );
+		foreach ( array( 'wp_query', 'wp_the_query' ) as $prime_cache_pc_query ) {
+			if ( isset( $GLOBALS[ $prime_cache_pc_query ]->posts ) && is_array( $GLOBALS[ $prime_cache_pc_query ]->posts ) ) {
+				$prime_cache_pc_shown = array_merge( $prime_cache_pc_shown, $GLOBALS[ $prime_cache_pc_query ]->posts );
+			}
+		}
+		foreach ( $prime_cache_pc_shown as $prime_cache_pc_post ) {
+			// get_post_status() resolves an attachment to its parent's status.
+			if ( $prime_cache_pc_post instanceof WP_Post && ! is_post_status_viewable( get_post_status( $prime_cache_pc_post ) ) ) {
+				return $buffer;
+			}
+		}
+	}
+
 	// Skip posts with per-post cache disable metabox.
 	if ( function_exists( 'get_queried_object_id' ) ) {
 		$prime_cache_pc_qid = get_queried_object_id();

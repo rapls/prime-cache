@@ -4,7 +4,7 @@ Contributors: rapls
 Tags: cache, page cache, performance, optimization, core web vitals
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.10.68
+Stable tag: 1.10.69
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -246,6 +246,12 @@ No. The free plugin does not send your data or API requests to any third-party s
 
 == Changelog ==
 
+= 1.10.69 =
+* Fixed: when a published post was switched to draft, moved to the trash or given a new slug, the page cached at its old address was not cleared, so visitors could still open it there until the whole cache was cleared. The same happened when a post was made private by a scheduled task or WP-CLI. The old address is now cleared along with the new one.
+* Fixed: when a page split into several parts was unpublished, deleted or given a password, its second and later parts (/2/, /3/) stayed readable from the cache.
+* Fixed: with the "Logged-in User Cache" option on (it is off by default), a private, draft or scheduled post opened by a user allowed to read it, or an archive listing one, could be stored and shown to everyone. This affected WordPress 6.2 and earlier, and sites where a plugin or theme removes the "private" header WordPress sends to logged-in users. Such pages are no longer stored.
+* If you have unpublished, trashed or renamed posts in the past, press Clear All Cache once after updating.
+
 = 1.10.68 =
 * Changed: links from the plugin to raplsworks.com (the manual, and the page about the Pro add-on) carry a tag saying which link was followed. The plugin itself sends nothing because of this, and the pages the links open are the same as before.
 
@@ -439,6 +445,9 @@ No. The free plugin does not send your data or API requests to any third-party s
 * For the changelog of version 1.10.19 and earlier, see the plugin page: https://raplsworks.com/plugins/prime-cache/
 
 == Upgrade Notice ==
+
+= 1.10.69 =
+Fixes pages that stayed readable from the cache after a post was unpublished, trashed or renamed. Update, then press Clear All Cache once.
 
 = 1.10.68 =
 Links to the manual and the Pro page carry a tag saying which link was followed. Nothing changes in how caching works.

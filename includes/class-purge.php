@@ -12,9 +12,28 @@ class Prime_Cache_Purge {
 	/** @var array Cached settings. */
 	private $settings;
 
+	/**
+	 * Public URLs of posts as they were before the change now in progress,
+	 * keyed by post ID: 'permalink', 'urls' and 'tree'.
+	 *
+	 * @var array
+	 */
+	private $before = array();
+
 	public function __construct() {
 		$this->settings = prime_cache_get_settings();
 		$s = $this->settings;
+
+		// ── Remember a post's public URLs before it changes ───
+		// Once a post is a draft, private or in the trash, get_permalink()
+		// returns /?p=ID, and after a slug change it returns the new address.
+		// The page cached at the old address can only be found beforehand.
+		// wp_trash_post is needed as well: core renames the slug to
+		// "<slug>__trashed" before pre_post_update fires.
+		if ( $s['purge_on_post_update'] || $s['purge_on_post_delete'] ) {
+			add_action( 'wp_trash_post', array( $this, 'remember_public_urls' ), 1 );
+			add_action( 'pre_post_update', array( $this, 'remember_public_urls' ), 1 );
+		}
 
 		// ── Post publish / update ─────────────────────────────
 		if ( $s['purge_on_post_update'] ) {
@@ -104,6 +123,32 @@ class Prime_Cache_Purge {
 		add_action( 'update_option_prime_cache_settings', array( $this, 'on_settings_update' ), 10, 2 );
 	}
 
+	// ── Remember public URLs ──────────────────────────────────
+
+	/**
+	 * Store the URLs of a published post before it is changed.
+	 *
+	 * The first call wins: when a post is trashed, wp_trash_post sees the real
+	 * slug and the later pre_post_update sees the renamed one.
+	 *
+	 * @param int $post_id Post ID.
+	 */
+	public function remember_public_urls( $post_id ) {
+		$post_id = (int) $post_id;
+		if ( isset( $this->before[ $post_id ] ) ) {
+			return;
+		}
+		$post = get_post( $post_id );
+		if ( ! $post || 'publish' !== $post->post_status ) {
+			return;
+		}
+		$this->before[ $post_id ] = array(
+			'permalink' => (string) get_permalink( $post_id ),
+			'urls'      => $this->get_post_related_urls( $post_id ),
+			'tree'      => $this->get_post_tree_purge_urls( $post_id ),
+		);
+	}
+
 	// ── Post publish / update ─────────────────────────────────
 
 	public function on_post_update( $new_status, $old_status, $post ) {
@@ -132,7 +177,10 @@ class Prime_Cache_Purge {
 		if ( ! $post || 'auto-draft' === $post->post_status || 'attachment' === $post->post_type ) {
 			return;
 		}
-		$this->purge_post_and_related( $post_id );
+		// Already remembered if the post was just trashed; needed here when it
+		// is deleted without going through the trash.
+		$this->remember_public_urls( $post_id );
+		$this->purge_post_and_related( $post_id, true );
 	}
 
 	// ── Comment ───────────────────────────────────────────────
@@ -328,9 +376,37 @@ class Prime_Cache_Purge {
 
 	// ── Shared purge methods ──────────────────────────────────
 
-	public function purge_post_and_related( $post_id ) {
+	/**
+	 * Purge a post's page and the archives that list it.
+	 *
+	 * @param int  $post_id Post ID.
+	 * @param bool $removed Whether the post is being trashed or deleted.
+	 */
+	public function purge_post_and_related( $post_id, $removed = false ) {
 		$urls       = $this->get_post_related_urls( $post_id );
 		$tree_purge = $this->get_post_tree_purge_urls( $post_id );
+
+		// Add the addresses the post had before this change.
+		if ( isset( $this->before[ $post_id ] ) ) {
+			$before = $this->before[ $post_id ];
+			unset( $this->before[ $post_id ] );
+			$urls       = array_merge( $urls, $before['urls'] );
+			$tree_purge = array_merge( $tree_purge, $before['tree'] );
+
+			$post         = get_post( $post_id );
+			$still_public = ! $removed && $post
+				&& 'publish' === $post->post_status
+				&& '' === (string) $post->post_password
+				&& get_permalink( $post_id ) === $before['permalink'];
+			if ( ! $still_public && '' !== $before['permalink'] ) {
+				// The old address no longer shows this content to everyone, so
+				// its /2/ and /comment-page-N/ pages have to go too. For a
+				// hierarchical type this also clears the child pages, which are
+				// simply cached again on the next visit.
+				$tree_purge[] = $before['permalink'];
+			}
+			$tree_purge = array_unique( $tree_purge );
+		}
 
 		$additional = trim( $this->settings['purge_additional_urls'] );
 		if ( $additional ) {
